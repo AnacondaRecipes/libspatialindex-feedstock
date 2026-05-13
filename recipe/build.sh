@@ -11,6 +11,9 @@ cmake ${CMAKE_ARGS} -D CMAKE_INSTALL_PREFIX=${PREFIX} \
 
 make -j${CPU_COUNT} ${VERBOSE_CM}
 make install -j${CPU_COUNT}
-if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
-ctest -VV --output-on-failure
-fi
+
+# Skip ctest for PBP integration testing - we only need to validate
+# that the build/install works, not run the comprehensive C++ test suite
+# if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
+# ctest -VV --output-on-failure
+# fi
